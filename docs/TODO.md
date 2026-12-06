@@ -60,13 +60,16 @@ Implement
 
 Tests first
 
-- [ ] `.pre-commit-config.yaml` has gitleaks with a pinned `rev`
-- [ ] `.gitignore` ignores `.env` and keeps `!.env.example`
+- [x] `.pre-commit-config.yaml` has gitleaks with a pinned `rev`
+- [x] `.gitignore` ignores `.env` and keeps `!.env.example`
 
 Implement
 
-- [ ] Config, and `make hooks` = `uvx pre-commit run --all-files`
-- [ ] Manual: gitleaks over the full git history. Findings: rotate, report, no history rewrite without approval
+- [x] Config, and `make hooks` = `uvx pre-commit@4.7.0 run --all-files` ([D-45](DECISION.md))
+- [x] Hygiene, pyproject-fmt, codespell, ruff, mypy, `uv lock --check`, Prettier, commit-msg format, pytest on pre-push, `no-commit-to-branch` (master); every `rev` a SHA, every `uv run` `--locked`
+- [x] `make hooks-install`
+- [ ] First `make hooks` run: review the auto-fixes, commit them apart
+- [x] Manual: gitleaks `v8.30.1` over the full git history: 30 commits scanned, no leaks
 
 **Done when:** `make hooks` is green and the history scan is clean or handled.
 

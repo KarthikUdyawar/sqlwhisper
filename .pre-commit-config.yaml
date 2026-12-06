@@ -1,0 +1,114 @@
+default_install_hook_types: [pre-commit, commit-msg, pre-push]
+default_stages: [pre-commit]
+minimum_pre_commit_version: "3.2.0"
+exclude: ^tests/fixtures/
+
+repos:
+  # 1. Cheap file hygiene
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c # frozen: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+        args: [--markdown-linebreak-ext=md]
+        exclude: ^uv\.lock$
+      - id: end-of-file-fixer
+        exclude: ^uv\.lock$
+      - id: mixed-line-ending
+        args: [--fix=lf]
+        exclude: ^uv\.lock$
+      - id: check-yaml
+      - id: check-toml
+      - id: check-json
+      - id: check-case-conflict
+      - id: check-symlinks
+      - id: destroyed-symlinks
+      - id: fix-byte-order-marker
+      - id: check-merge-conflict
+      - id: check-added-large-files
+        args: [--maxkb=500, --enforce-all]
+      - id: check-executables-have-shebangs
+      - id: check-shebang-scripts-are-executable
+      - id: debug-statements
+      - id: detect-private-key
+      - id: forbid-new-submodules
+      - id: no-commit-to-branch
+        args: [--branch, master]
+
+  # 2. Secrets
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: 83d9cd684c87d95d656c1458ef04895a7f1cbd8e # frozen: v8.30.1
+    hooks:
+      - id: gitleaks
+
+  # 3. pyproject.toml formatting
+  - repo: https://github.com/tox-dev/pyproject-fmt
+    rev: 3c6e76e10abcae02303212289efed3413350769c # frozen: v2.30.6
+    hooks:
+      - id: pyproject-fmt
+        files: ^pyproject\.toml$
+
+  # 3b. Spelling in docs and code
+  - repo: https://github.com/codespell-project/codespell
+    rev: 57b21406f092110c18776e39b0bda50d37c945c8 # frozen: v2.4.3
+    hooks:
+      - id: codespell
+        # "regio" is a deliberate misspelled column in tests/test_pipeline.py
+        args: [--ignore-words-list=regio]
+        exclude: ^uv\.lock$
+
+  - repo: local
+    hooks:
+      # 4. Python: format and lint via ruff
+      - id: ruff-fix
+        name: ruff check --fix
+        entry: uv run --locked ruff check --fix --exit-non-zero-on-fix
+        language: system
+        types: [python]
+        require_serial: true
+      - id: ruff-format
+        name: ruff format
+        entry: uv run --locked ruff format
+        language: system
+        types: [python]
+        require_serial: true
+
+      # 5. Types (strict, real project env)
+      - id: mypy
+        name: mypy strict
+        entry: uv run --locked mypy src tests
+        language: system
+        files: ^(src|tests)/.*\.py$
+        pass_filenames: false
+
+      # 6. Lockfile in sync
+      - id: uv-lock
+        name: uv lock --check
+        entry: uv lock --check
+        language: system
+        files: ^(pyproject\.toml|uv\.lock)$
+        pass_filenames: false
+
+      # 7. Docs and config formatting (same pin as the Makefile)
+      - id: prettier
+        name: prettier
+        entry: prettier --write --ignore-unknown
+        language: node
+        additional_dependencies: ["prettier@3.10.1"]
+        types_or: [markdown, yaml, json]
+
+      # 8. Commit message: type: summary (or a merge)
+      - id: commit-msg-format
+        name: commit message format
+        entry: "^(feat|fix|docs|test|chore|ci|refactor|style): .+|^Merge "
+        language: pygrep
+        args: [--negate]
+        stages: [commit-msg]
+
+      # 9. Tests before push
+      - id: pytest
+        name: pytest
+        entry: uv run --locked pytest -m "not ollama"
+        language: system
+        pass_filenames: false
+        always_run: true
+        stages: [pre-push]

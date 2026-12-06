@@ -51,6 +51,8 @@ Status values: **Accepted** · **Superseded by D-xx** · **Proposed**
 | D-41 | Docker from the lockfile, pinned base, compose healthchecks     | Accepted           |
 | D-42 | Baseline checked by tests, CI and branch protection             | Accepted           |
 | D-43 | Prettier checks Markdown, run through npx                       | Accepted           |
+| D-44 | Retry metric reported per run, proven by tests                  | Accepted           |
+| D-45 | Pre-commit baseline, pinned by SHA                              | Accepted           |
 
 ---
 
@@ -335,6 +337,13 @@ Status values: **Accepted** · **Superseded by D-xx** · **Proposed**
 **Decision:** The benchmark `RESULT` line carries `retried_ok=n/m`: questions answered after a retry, and how many of those were correct. The PRD metric "hallucinated column fixed in ≤2 retries on the benchmark" is reworded: a query the validator or database rejects is corrected within `MAX_RETRIES`, shown by `test_pipeline.py`, and the benchmark reports the live numbers.
 **Why:** `make bench MODEL=qwen2.5:3b` (20 questions, temperature 0) gave 16/20 first attempt and `retried_ok=0/0`. The four misses (Q04, Q09, Q10, Q20) were valid SQL with wrong values, and the pipeline retries only validator and database errors (D-25). Forcing a bad column into the benchmark would test the prompt, not the pipeline.
 **Cost:** The retry path is still not shown against a real model. Wrong-value answers are never retried; that is accuracy work (X3). Extends D-39, which already named the gap.
+
+## D-45 — Pre-commit baseline, pinned by SHA
+
+**Date:** 2026-12-06 · **Status:** Accepted
+**Decision:** `.pre-commit-config.yaml` runs file-hygiene hooks (`pre-commit-hooks` v6.0.0), gitleaks v8.30.1, `pyproject-fmt` (long tables, full versions, no generated classifiers), `codespell` (ignores `regio`, a deliberate typo in `tests/test_pipeline.py`), local `ruff`, `mypy` and `uv lock --check` hooks (every `uv run` uses `--locked`), Prettier for Markdown, YAML and JSON, a commit-message format check, and pytest on pre-push. `no-commit-to-branch` blocks `master`. Every `rev` is a 40-hex SHA with a `# frozen:` tag comment. `make hooks-install` installs the three hook types; `make hooks` is `uvx pre-commit@4.7.0 run --all-files`. No new Python dependency. Prettier is pinned twice, in the Makefile (D-43) and in its hook, and a test keeps both equal.
+**Why:** The repo is public and had no secret scan or local guard. Problems should stop at commit, before CI. SHA pins resist a moved tag. All pins are past the 14-day rule (hooks v6.0.0 from 2025-08, gitleaks about 8 months, pre-commit 4.7.0 55 days, pyproject-fmt 2.30.6 from 2026-11-04, codespell 2.4.3 from 2026-07).
+**Cost:** Hooks live in each clone, so they protect only this machine; CI (X2-3) is the shared gate. The gitleaks hook scans staged changes only, so Trivy (X2-3) covers the tree and a one-off Docker run covers history. The first run downloads a Go toolchain (`language: golang`) and auto-fixes files; `gitleaks-docker` is the fallback. `make hooks` fails while on `master`. Prettier also formats YAML and JSON on commit, which `make md` does not check. Pre-push runs pytest only; ruff, mypy and Prettier run at commit. The first run installs Node, Go and Python tool environments and auto-fixes files. `tests/fixtures/` is excluded because CSV whitespace and line endings are test data.
 
 ## Template
 
