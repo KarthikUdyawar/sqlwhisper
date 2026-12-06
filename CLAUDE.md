@@ -664,7 +664,7 @@ Each fact lives in exactly one document. Others link to it, never copy it. `docs
 2. Branch `feature/x<S>-<n>-<slug>` from `master`. One branch per ticket ([D-20](docs/DECISION.md)).
 3. Per ticket: failing tests, least code to green, refactor, `make check`, PR, squash merge.
 4. Conventional commit messages with the ticket id: `feat: Ollama client, prompt, pipeline (X1-4)`.
-5. Before each commit: `make check` green (`ruff`, `mypy`, `pytest -m "not ollama"`).
+5. Before each commit: `make check` green (`ruff`, `mypy`, Prettier on `*.md`, `pytest -m "not ollama"`).
 6. Before each PR: review the diff against ARCHITECTURE.md (sections 2, 6, 7) and section 18.
 7. Sprint end: tick TODO, check the PRD success metrics, write a handoff note.
 

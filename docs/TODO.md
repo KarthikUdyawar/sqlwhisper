@@ -16,15 +16,15 @@ Order is strict.
 
 Tests first
 
-- [ ] Red: `make md` fails on the current `*.md` files
-- [ ] `tests/test_baseline.py`: the Makefile pins an exact `prettier@x.y.z`, `check` runs `md`, `.prettierignore` lists `docs/STRUCTURE.md`
+- [x] Red: `make md` fails on the current `*.md` files
+- [x] `tests/test_baseline.py`: the Makefile pins an exact `prettier@x.y.z`, `check` runs `md`, `.prettierignore` lists `docs/STRUCTURE.md`
 
 Implement
 
-- [ ] `.prettierignore` only: no config file, the Prettier defaults already match the repo style
-- [ ] Makefile: `md` (check) and `md-fix` (write); `check` runs `md`
-- [ ] One formatting pass over `*.md`, committed apart from the tooling
-- [ ] `make tree` to refresh STRUCTURE.md; README says Node is needed for `make check`
+- [x] `.prettierignore` only: no config file, the Prettier defaults already match the repo style
+- [x] Makefile: `md` (check) and `md-fix` (write); `check` runs `md`
+- [x] One formatting pass over `*.md`, committed apart from the tooling
+- [x] `make tree` to refresh STRUCTURE.md; README says Node is needed for `make check`
 
 **Done when:** `make check` is green on a clean clone with Node installed ([D-43](DECISION.md)).
 

@@ -28,7 +28,7 @@ Open <http://localhost:8501>, upload a CSV (try `tests/fixtures/bench.csv`) and 
 ```bash
 uv sync
 cp .env.example .env
-make check      # ruff, mypy --strict, pytest
+make check      # ruff, mypy --strict, Prettier (Markdown), pytest
 make tags       # list models on your Ollama
 make smoke      # opt-in: one real question against Ollama
 make bench      # opt-in: 20-question benchmark, MODEL=<name> picks the model
