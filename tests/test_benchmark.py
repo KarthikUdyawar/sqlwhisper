@@ -13,7 +13,7 @@ from typing import Any
 
 import pytest
 
-from benchcheck import rows_match
+from benchcheck import retry_counts, rows_match
 from sqlwhisper.errors import LLMUnavailable, QueryTimeout, UnsafeSQL, ValidationFailed
 from sqlwhisper.llm import OllamaClient
 from sqlwhisper.models import QA
@@ -64,9 +64,10 @@ def _report(model: str, outcomes: list[Outcome]) -> None:
     first = sum(o.ok and o.attempts == 1 for o in outcomes)
     final = sum(o.ok for o in outcomes)
     median = statistics.median(o.seconds for o in outcomes)
+    retried, retried_ok = retry_counts((o.ok, o.attempts) for o in outcomes)
     print(
         f"RESULT model={model} first_attempt={first}/{total} final={final}/{total} "
-        f"median_s={median:.1f}"
+        f"retried_ok={retried_ok}/{retried} median_s={median:.1f}"
     )
 
 

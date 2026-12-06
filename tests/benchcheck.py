@@ -1,6 +1,6 @@
 """Result comparison for the benchmark: values only, never SQL text or column names."""
 
-from collections.abc import Sequence
+from collections.abc import Iterable, Sequence
 
 Row = Sequence[object]
 
@@ -28,3 +28,13 @@ def rows_match(actual: Sequence[Row], expected: Sequence[Row], ordered: bool = F
     if not ordered:
         got, want = sorted(got, key=repr), sorted(want, key=repr)
     return got == want
+
+
+def retry_counts(results: Iterable[tuple[bool, int]]) -> tuple[int, int]:
+    """Return (retried, retried_ok) for (ok, attempts) pairs.
+
+    Retried means more than one attempt. attempts == 0 means the pipeline raised, so it
+    is never counted as retried.
+    """
+    retried = [ok for ok, attempts in results if attempts > 1]
+    return len(retried), sum(retried)

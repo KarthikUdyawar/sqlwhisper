@@ -1,4 +1,4 @@
-from benchcheck import rows_match
+from benchcheck import retry_counts, rows_match
 
 
 def test_exact_match() -> None:
@@ -24,6 +24,16 @@ def test_duplicate_rows_fail() -> None:
 def test_floats_rounded_to_two_places() -> None:
     assert rows_match([(2.001,)], [(2.0,)])
     assert not rows_match([(2.02,)], [(2.0,)])
+
+
+def test_retry_counts_split_retried_from_retried_ok() -> None:
+    results = [(True, 1), (True, 2), (False, 3), (False, 0), (True, 3)]
+    assert retry_counts(results) == (3, 2)
+
+
+def test_retry_counts_zero_when_nothing_was_retried() -> None:
+    assert retry_counts([(True, 1), (False, 0)]) == (0, 0)
+    assert retry_counts([]) == (0, 0)
 
 
 def test_int_equals_float() -> None:
