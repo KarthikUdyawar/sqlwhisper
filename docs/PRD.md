@@ -234,7 +234,7 @@ LLM is always faked in unit tests. One opt-in smoke test hits a real Ollama.
 
 - ≥80% of 20 benchmark questions (fixed CSV) correct on first attempt
 - 100% of non-SELECT statements blocked before execution
-- Hallucinated column fixed in ≤2 retries on the benchmark
+- A query the validator or database rejects is corrected within 2 retries (`test_pipeline.py`); the benchmark reports `retried_ok/retried` per run ([D-44](DECISION.md))
 - `docker compose up` → UI live in <60 s
 - No unhandled exception on Ollama down, bad SQL, bad URL, oversized upload
 - `ruff` and `mypy --strict` clean, tests green

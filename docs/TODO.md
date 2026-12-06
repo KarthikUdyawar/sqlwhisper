@@ -36,13 +36,13 @@ Implement
 
 Tests first
 
-- [ ] Pure helper in `tests/benchcheck.py`: count questions that needed a retry and ended correct (no Ollama)
+- [x] Pure helper in `tests/benchcheck.py`: count questions that needed a retry and ended correct (no Ollama)
 
 Implement
 
-- [ ] `_report` prints `retried_ok=n/m` next to `first_attempt` and `final`
-- [ ] Re-run `make bench MODEL=qwen2.5:3b`, record the numbers
-- [ ] No retried-and-correct sample: reword the PRD metric and DoD item in a new D-NN
+- [x] `_report` prints `retried_ok=n/m` next to `first_attempt` and `final`
+- [x] Re-run `make bench MODEL=qwen2.5:3b`, record the numbers
+- [x] No retried-and-correct sample: reword the PRD metric and DoD item in a new D-NN
 
 **Done when:** the metric "hallucinated column fixed in 2 retries" is shown with numbers or reworded.
 
