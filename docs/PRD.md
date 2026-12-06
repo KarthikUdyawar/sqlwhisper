@@ -61,7 +61,7 @@ UI holds no logic beyond rendering. Plotly figures are built in the UI from a ch
   "truncated": false,
   "elapsed_ms": 412,
   "attempts": 1,
-  "chart": {"type": "bar", "x": "region", "y": "total"}
+  "chart": { "type": "bar", "x": "region", "y": "total" }
 }
 ```
 
