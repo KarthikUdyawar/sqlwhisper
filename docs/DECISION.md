@@ -6,47 +6,51 @@ Status values: **Accepted** · **Superseded by D-xx** · **Proposed**
 
 ## Index
 
-| ID   | Decision                                                        | Status   |
-| ---- | --------------------------------------------------------------- | -------- |
-| D-01 | FastAPI backend + Streamlit UI                                  | Accepted |
-| D-02 | Single Python package, `src/` layout, uv only                   | Accepted |
-| D-03 | Sources: single CSV + Postgres URL                              | Accepted |
-| D-04 | Postgres URLs only, no `sqlite://` URLs                         | Accepted |
-| D-05 | CSV → SQLite file via pandas                                    | Accepted |
-| D-06 | AST-based safety check, not a keyword blocklist                 | Accepted |
-| D-07 | Read-only enforced at executor, independent of validator        | Accepted |
-| D-08 | LIMIT enforced on the AST by the executor                       | Accepted |
-| D-09 | Deterministic chart rules, not LLM chart JSON                   | Accepted |
-| D-10 | Chart spec from API, Plotly built in UI                         | Accepted |
-| D-11 | Env-only configuration, no `config.yaml`                        | Accepted |
-| D-12 | Sync code everywhere                                            | Accepted |
-| D-13 | `httpx` for Ollama, no SDK, no `requests`                       | Accepted |
+| ID   | Decision                                                        | Status             |
+| ---- | --------------------------------------------------------------- | ------------------ |
+| D-01 | FastAPI backend + Streamlit UI                                  | Accepted           |
+| D-02 | Single Python package, `src/` layout, uv only                   | Accepted           |
+| D-03 | Sources: single CSV + Postgres URL                              | Accepted           |
+| D-04 | Postgres URLs only, no `sqlite://` URLs                         | Accepted           |
+| D-05 | CSV → SQLite file via pandas                                    | Accepted           |
+| D-06 | AST-based safety check, not a keyword blocklist                 | Accepted           |
+| D-07 | Read-only enforced at executor, independent of validator        | Accepted           |
+| D-08 | LIMIT enforced on the AST by the executor                       | Accepted           |
+| D-09 | Deterministic chart rules, not LLM chart JSON                   | Accepted           |
+| D-10 | Chart spec from API, Plotly built in UI                         | Accepted           |
+| D-11 | Env-only configuration, no `config.yaml`                        | Accepted           |
+| D-12 | Sync code everywhere                                            | Accepted           |
+| D-13 | `httpx` for Ollama, no SDK, no `requests`                       | Accepted           |
 | D-14 | Default model `qwen2.5:7b-instruct`, final pick by benchmark    | Superseded by D-39 |
-| D-15 | Keyword table selector now, embeddings later                    | Accepted |
-| D-16 | Follow-ups via client-sent last 3 Q/SQL pairs                   | Accepted |
-| D-17 | Source registry in memory; credentials never persisted          | Accepted |
-| D-18 | No seed database; tests build their own data                    | Accepted |
-| D-19 | Single-stage Dockerfile, Ollama external                        | Accepted |
-| D-20 | Feature branches off `master`, no `develop`                     | Accepted |
-| D-21 | Sprint ID `X1`, tickets `X1-n`                                  | Accepted |
-| D-22 | Retry budget: 2 retries (3 attempts)                            | Accepted |
-| D-23 | Experiment (`chat-db-plotly`) retired                           | Accepted |
-| D-24 | Flat docs, generated STRUCTURE.md, CLAUDE.md                    | Accepted |
-| D-25 | Database run-time errors are retried like validator issues      | Accepted |
-| D-26 | Pipeline returns `Answer`; API builds `QueryResult` + chart     | Accepted |
-| D-27 | Read-only lives in the source engines                           | Accepted |
-| D-28 | LLM call: temperature 0, reply cleaning in `extract_sql`        | Accepted |
-| D-29 | Schema check is best effort, runs on the selected subset        | Accepted |
-| D-30 | Mermaid diagrams, owned by ARCHITECTURE.md                      | Accepted |
-| D-31 | Executor makes values JSON-safe, maps lost connection to 400    | Accepted |
-| D-32 | `httpx2` as dev dependency for Starlette `TestClient`           | Accepted |
-| D-33 | History is best effort; a failed log never changes the response | Accepted |
-| D-34 | Internal errors log exception type and path only                | Accepted |
-| D-35 | mypy skips missing stubs for `plotly`                           | Accepted |
-| D-36 | Compose joins the `ollama-net` network                          | Accepted |
-| D-37 | Streamlit telemetry and IP lookup off                           | Accepted |
-| D-38 | Compose publishes ports on loopback only                        | Accepted |
-| D-39 | Default model `qwen2.5:3b`, chosen by benchmark | Accepted |
+| D-15 | Keyword table selector now, embeddings later                    | Accepted           |
+| D-16 | Follow-ups via client-sent last 3 Q/SQL pairs                   | Accepted           |
+| D-17 | Source registry in memory; credentials never persisted          | Accepted           |
+| D-18 | No seed database; tests build their own data                    | Accepted           |
+| D-19 | Single-stage Dockerfile, Ollama external                        | Accepted           |
+| D-20 | Feature branches off `master`, no `develop`                     | Accepted           |
+| D-21 | Sprint ID `X1`, tickets `X1-n`                                  | Accepted           |
+| D-22 | Retry budget: 2 retries (3 attempts)                            | Accepted           |
+| D-23 | Experiment (`chat-db-plotly`) retired                           | Accepted           |
+| D-24 | Flat docs, generated STRUCTURE.md, CLAUDE.md                    | Accepted           |
+| D-25 | Database run-time errors are retried like validator issues      | Accepted           |
+| D-26 | Pipeline returns `Answer`; API builds `QueryResult` + chart     | Accepted           |
+| D-27 | Read-only lives in the source engines                           | Accepted           |
+| D-28 | LLM call: temperature 0, reply cleaning in `extract_sql`        | Accepted           |
+| D-29 | Schema check is best effort, runs on the selected subset        | Accepted           |
+| D-30 | Mermaid diagrams, owned by ARCHITECTURE.md                      | Accepted           |
+| D-31 | Executor makes values JSON-safe, maps lost connection to 400    | Accepted           |
+| D-32 | `httpx2` as dev dependency for Starlette `TestClient`           | Accepted           |
+| D-33 | History is best effort; a failed log never changes the response | Accepted           |
+| D-34 | Internal errors log exception type and path only                | Accepted           |
+| D-35 | mypy skips missing stubs for `plotly`                           | Accepted           |
+| D-36 | Compose joins the `ollama-net` network                          | Accepted           |
+| D-37 | Streamlit telemetry and IP lookup off                           | Accepted           |
+| D-38 | Compose publishes ports on loopback only                        | Accepted           |
+| D-39 | Default model `qwen2.5:3b`, chosen by benchmark                 | Accepted           |
+| D-40 | X2 is hardening, accuracy moves to X3                           | Accepted           |
+| D-41 | Docker from the lockfile, pinned base, compose healthchecks     | Accepted           |
+| D-42 | Baseline checked by tests, CI and branch protection             | Accepted           |
+| D-43 | Prettier checks Markdown, run through npx                       | Accepted           |
 
 ---
 
@@ -296,6 +300,34 @@ Status values: **Accepted** · **Superseded by D-xx** · **Proposed**
 **Decision:** The default `OLLAMA_MODEL` is `qwen2.5:3b`. Resolves D-14.
 **Why:** `make bench` (20 questions, fixed 96-row CSV in `tests/fixtures/`, temperature 0, one run, result values compared, not SQL text) gave first-attempt accuracy: `qwen2.5:3b` 16/20 (median 0.4 s), `qwen2.5:3b-gpu` 16/20 (0.3 s), `qwen2.5:7b-instruct` 16/20 (1.8 s), `llama3.2:3b` 12/20 (0.5 s), `qwen3:4b` 11/20 (27 s, and 6 of 20 hit the 60 s timeout on a 4 GB GPU). Three models tie on accuracy, so the fastest wins, as the rule was set before the runs.
 **Cost:** 16/20 is exactly the PRD's 80% line, with no margin, and one run at n=20 cannot separate the tied models. Column order is strict, which cost `qwen2.5:3b-gpu` and `qwen2.5:3b` Q04 (values right, label last). The retry path ran once on the whole set (`llama3.2:3b`, Q07, still wrong), so "hallucinated column fixed in 2 retries" is not shown by the benchmark; `test_pipeline.py` covers the mechanism with a fake LLM. Q10 failed in every run (`qwen3:4b` by timeout) and Q08 and Q19 failed on three of five: the prompt carries schema only, no sample values (X2).
+
+## D-40 — X2 is hardening, accuracy moves to X3
+
+**Date:** 2026-12-06 · **Status:** Accepted
+**Decision:** Sprint X2 applies the production baseline (CI, secret and Trivy scans, protected `master`, Docker from the lockfile). The accuracy work planned for X2 moves to X3 and later sprints shift by one. X1-8 closes the retry metric.
+**Why:** The repo is public and has no CI, no secret scan and an unprotected `master`. Accuracy work needs the retry path measured first.
+**Cost:** The 16/20 margin (D-39) stays open one more sprint. Sprint numbers in older entries use the old plan, so add one: multi-CSV (D-03), embeddings (D-15), persisted registry (D-17), auth (D-38). ROADMAP carries the new numbers.
+
+## D-41 — Docker from the lockfile, pinned base, compose healthchecks
+
+**Date:** 2026-12-06 · **Status:** Accepted
+**Decision:** The Dockerfile runs `uv sync --locked --no-dev` and pins the base image by digest. Compose adds a healthcheck to `api` and `ui`. Supersedes the no-lock-flag clause of D-19 and the X1-7 plan of no compose healthcheck.
+**Why:** `uv.lock` is committed and passes `uv lock --check`, so the reason for skipping the flag is gone. The baseline asks for a pinned base image and a health check.
+**Cost:** A stale lockfile now fails the build. Digest bumps arrive as Dependabot PRs (X2-4).
+
+## D-42 — Baseline checked by tests, CI and branch protection
+
+**Date:** 2026-12-06 · **Status:** Accepted
+**Decision:** `tests/test_baseline.py` asserts the baseline files with plain reads (Dockerfile flags, pinned actions, `SECURITY.md`). CI runs the `make check` gates plus Trivy. `master` requires those checks.
+**Why:** A baseline nobody checks drifts, and a test per rule keeps each ticket test-first. The repo is public, so branch protection works on the free plan; the "cannot enforce" note in CLAUDE.md held for private repos only.
+**Cost:** Tests read text, so they catch a missing key, not wrong behavior. Real checks (healthy containers, a red CI run) are manual and listed per ticket.
+
+## D-43 — Prettier checks Markdown, run through npx
+
+**Date:** 2026-12-06 · **Status:** Accepted
+**Decision:** `make md` runs `npx --yes prettier@<exact version> --check` on `*.md`; `make md-fix` writes. `make check` runs `make md`. No `package.json`. `docs/STRUCTURE.md` is ignored because `make tree` generates it.
+**Why:** One pinned formatter keeps Markdown diffs to real changes, whatever the editor does.
+**Cost:** `make check` and CI need Node, and the first run downloads the package. It is the only non-Python tool in the repo and extends D-02 (uv only) for Markdown. CI gets a `setup-node` step in X2-3.
 
 ## Template
 

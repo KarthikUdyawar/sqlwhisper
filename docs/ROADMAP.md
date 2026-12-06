@@ -1,6 +1,6 @@
 # SQLWhisper — Roadmap
 
-Status: **pre-MVP**. Sprint X1 in progress (see `TODO.md`). X1-1 to X1-6 merged; X1-7 (Docker, benchmark, README) is next.
+Status: **pre-MVP**. Sprint X1 closing (see `TODO.md`): X1-1 to X1-7 merged, X1-8 (retry metric) is next. Sprint X2 is hardening ([D-40](DECISION.md)).
 
 Rule: nothing enters a sprint until the previous sprint's exit criteria are met. Anything speculative lives in "Later".
 
@@ -22,7 +22,21 @@ Rule: nothing enters a sprint until the previous sprint's exit criteria are met.
 
 ---
 
-## v0.3 — Accuracy (Sprint X2)
+## v0.3 — Hardening (Sprint X2)
+
+**Goal:** every PR to `master` passes the same gates locally and in CI, and `master` blocks merges without them ([D-40](DECISION.md)).
+
+- Secret scan (pre-commit and CI), one full-history scan
+- Docker from the lockfile, pinned base image, compose healthchecks ([D-41](DECISION.md))
+- CI: ruff, mypy, pytest, Trivy fs, config and image, pinned actions, least-privilege permissions
+- Dependabot, `SECURITY.md`, `CHANGELOG.md`, Ruff `S` rules
+- Branch protection on `master` with required checks ([D-42](DECISION.md))
+
+**Exit criteria:** a red CI run on a deliberate failure, a green run on `master`, no unresolved HIGH/CRITICAL Trivy finding.
+
+---
+
+## v0.4 — Accuracy (Sprint X3)
 
 **Goal:** raise first-attempt SQL accuracy and handle messier data.
 
@@ -37,7 +51,7 @@ Rule: nothing enters a sprint until the previous sprint's exit criteria are met.
 
 ---
 
-## v0.4 — Reach (Sprint X3)
+## v0.5 — Reach (Sprint X4)
 
 **Goal:** more sources, smarter table selection.
 
@@ -52,7 +66,7 @@ Rule: nothing enters a sprint until the previous sprint's exit criteria are met.
 
 ---
 
-## v0.5 — Team use (Sprint X4)
+## v0.6 — Team use (Sprint X5)
 
 **Goal:** safe to share on a LAN.
 
