@@ -68,7 +68,7 @@ Implement
 - [x] Config, and `make hooks` = `uvx pre-commit@4.7.0 run --all-files` ([D-45](DECISION.md))
 - [x] Hygiene, pyproject-fmt, codespell, ruff, mypy, `uv lock --check`, Prettier, commit-msg format, pytest on pre-push, `no-commit-to-branch` (master); every `rev` a SHA, every `uv run` `--locked`
 - [x] `make hooks-install`
-- [ ] First `make hooks` run: review the auto-fixes, commit them apart
+- [x] First `make hooks` run: review the auto-fixes, commit them apart
 - [x] Manual: gitleaks `v8.30.1` over the full git history: 30 commits scanned, no leaks
 
 **Done when:** `make hooks` is green and the history scan is clean or handled.

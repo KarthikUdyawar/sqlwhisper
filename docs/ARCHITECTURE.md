@@ -126,14 +126,14 @@ Attempts: `1 + MAX_RETRIES`. Validation runs against the selected table subset. 
 
 ## 6. Safety model (defense in depth)
 
-| Layer | Mechanism                                                                                                                                                                                       | Protects against           |
-| ----- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------- |
-| 1     | Prompt rules: single SELECT, exact columns                                                                                                                                                      | Most bad output (soft)     |
-| 2     | Validator: AST root must be a query (SELECT/CTE/UNION); write, DDL, INTO, COPY, FOR UPDATE, PRAGMA or SET node anywhere → block; unparseable text starting with a write keyword is also blocked | Model emits writes         |
-| 3     | Read-only connection: SQLite `mode=ro`, PG `default_transaction_read_only=on`                                                                                                                   | Validator bug              |
-| 4     | LIMIT enforced on AST (default 500)                                                                                                                                                             | Huge result sets           |
-| 5     | Statement timeout (default 15 s)                                                                                                                                                                | Runaway queries            |
-| 6     | Schema-only prompts: no row data ever sent to the LLM                                                                                                                                           | Prompt injection via cells |
+| Layer | Mechanism                                                                                                                                                                                      | Protects against           |
+| ----- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------- |
+| 1     | Prompt rules: single SELECT, exact columns                                                                                                                                                     | Most bad output (soft)     |
+| 2     | Validator: AST root must be a query (SELECT/CTE/UNION); write, DDL, INTO, COPY, FOR UPDATE, PRAGMA or SET node anywhere → block; unparsable text starting with a write keyword is also blocked | Model emits writes         |
+| 3     | Read-only connection: SQLite `mode=ro`, PG `default_transaction_read_only=on`                                                                                                                  | Validator bug              |
+| 4     | LIMIT enforced on AST (default 500)                                                                                                                                                            | Huge result sets           |
+| 5     | Statement timeout (default 15 s)                                                                                                                                                               | Runaway queries            |
+| 6     | Schema-only prompts: no row data ever sent to the LLM                                                                                                                                          | Prompt injection via cells |
 
 Layers 2 and 3 are independent: either one alone stops a write. Read-only is set up by each source's engine (`CsvSource`, `PostgresSource`); the executor only runs on it.
 
