@@ -29,6 +29,8 @@ Open <http://localhost:8501>, upload a CSV (try `tests/fixtures/bench.csv`) and 
 uv sync
 cp .env.example .env
 make check      # ruff, mypy --strict, Prettier (Markdown), pytest
+make hooks-install # install the git hooks: pre-commit, commit-msg, pre-push
+make hooks      # run the pre-commit hooks on all files (fails on master)
 make tags       # list models on your Ollama
 make smoke      # opt-in: one real question against Ollama
 make bench      # opt-in: 20-question benchmark, MODEL=<name> picks the model

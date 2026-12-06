@@ -6,11 +6,11 @@
 **Per-ticket loop:** failing test first, least code, `make check`, PR. Baseline rules are tested in `tests/test_baseline.py`: plain reads of repo files, no new dependency ([D-42](DECISION.md)). Manual checks are listed per ticket.
 **X1 history:** PRs #1 to #19 in git. Its open DoD items are X1-8.
 
-**Next actions** (after PR #23 merges)
+**Next actions** (after the X2-1 PR merges)
 
-1. `git switch master && git pull --ff-only`, then `git switch -c feature/x2-1-secret-scan`.
-2. Write the failing X2-1 tests in `tests/test_baseline.py` first.
-3. Pins (gitleaks `rev`, hook repos): use a release at least 14 days old and check publish dates, as done for Prettier. Proposed rule, not yet a D-NN.
+1. `git switch master && git pull --ff-only`, then `git switch -c feature/x2-2-docker-baseline`.
+2. Read `check_health` in `src/sqlwhisper/api.py` first: the healthcheck probe must pass when the API is up and Ollama is down. Then write the failing X2-2 tests.
+3. Base image digest: a release at least 14 days old, like every other pin. Log that rule as a D-NN with X2-3 (D-45 cites it).
 
 Order is strict.
 
@@ -60,13 +60,16 @@ Implement
 
 Tests first
 
-- [ ] `.pre-commit-config.yaml` has gitleaks with a pinned `rev`
-- [ ] `.gitignore` ignores `.env` and keeps `!.env.example`
+- [x] `.pre-commit-config.yaml` has gitleaks with a pinned `rev`
+- [x] `.gitignore` ignores `.env` and keeps `!.env.example`
 
 Implement
 
-- [ ] Config, and `make hooks` = `uvx pre-commit run --all-files`
-- [ ] Manual: gitleaks over the full git history. Findings: rotate, report, no history rewrite without approval
+- [x] Config, and `make hooks` = `uvx pre-commit@4.7.0 run --all-files` ([D-45](DECISION.md))
+- [x] Hygiene, pyproject-fmt, codespell, ruff, mypy, `uv lock --check`, Prettier, commit-msg format, pytest on pre-push, `no-commit-to-branch` (master); every `rev` a SHA, every `uv run` `--locked`
+- [x] `make hooks-install`
+- [x] First `make hooks` run: review the auto-fixes, commit them apart
+- [x] Manual: gitleaks `v8.30.1` over the full git history: 30 commits scanned, no leaks
 
 **Done when:** `make hooks` is green and the history scan is clean or handled.
 

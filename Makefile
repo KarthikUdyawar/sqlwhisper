@@ -1,7 +1,8 @@
 .RECIPEPREFIX := >
-.PHONY: check lint type md md-fix test tags smoke bench api ui tree
+.PHONY: check lint type md md-fix hooks hooks-install test tags smoke bench api ui tree
 
 PRETTIER := npx --yes prettier@3.10.1
+PRECOMMIT := uvx pre-commit@4.7.0
 
 check: lint type md test
 
@@ -16,6 +17,12 @@ md:
 
 md-fix:
 > $(PRETTIER) --write "**/*.md"
+
+hooks:
+> $(PRECOMMIT) run --all-files
+
+hooks-install:
+> $(PRECOMMIT) install
 
 test:
 > uv run pytest -m "not ollama"

@@ -92,7 +92,7 @@ Errors: `400` bad source/upload · `422` validation failed after retries (return
 ### F4 — Validator (pure functions, sqlglot)
 
 1. **Parse** with target dialect. Exactly one statement.
-2. **Safety (AST):** root must be `SELECT` (CTEs and UNION allowed). Any write or DDL node anywhere in the tree → hard block, no retry. Also blocked: `INTO`, `COPY`, `FOR UPDATE`, `PRAGMA`, `SET`. Unparseable text that starts with a write keyword is blocked, not retried.
+2. **Safety (AST):** root must be `SELECT` (CTEs and UNION allowed). Any write or DDL node anywhere in the tree → hard block, no retry. Also blocked: `INTO`, `COPY`, `FOR UPDATE`, `PRAGMA`, `SET`. Unparsable text that starts with a write keyword is blocked, not retried.
 3. **Schema:** every table and column ref must exist in the selected schema. Schema-qualified tables (`public.t`) are rejected. Error names the closest valid column. Best effort: constructs sqlglot cannot analyse pass through to the database.
 
 Parse, schema and database run-time errors → correction prompt. Max 2 retries (3 attempts total), then `422`. Timeouts are never retried.
