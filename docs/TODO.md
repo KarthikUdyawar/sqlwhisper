@@ -6,6 +6,12 @@
 **Per-ticket loop:** failing test first, least code, `make check`, PR. Baseline rules are tested in `tests/test_baseline.py`: plain reads of repo files, no new dependency ([D-42](DECISION.md)). Manual checks are listed per ticket.
 **X1 history:** PRs #1 to #19 in git. Its open DoD items are X1-8.
 
+**Next actions** (after PR #23 merges)
+
+1. `git switch master && git pull --ff-only`, then `git switch -c feature/x2-1-secret-scan`.
+2. Write the failing X2-1 tests in `tests/test_baseline.py` first.
+3. Pins (gitleaks `rev`, hook repos): use a release at least 14 days old and check publish dates, as done for Prettier. Proposed rule, not yet a D-NN.
+
 Order is strict.
 
 ---
