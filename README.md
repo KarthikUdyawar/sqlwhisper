@@ -85,7 +85,7 @@ Method and caveats: [D-39](docs/DECISION.md).
 
 - The prompt carries the schema only, no sample values. Questions that depend on how a value is spelled or how missing values are stored often fail (benchmark Q08, Q10, Q19).
 - 20 questions and one run cannot separate models that differ by one or two answers.
-- The benchmark does not show the retry path working. It ran once and ended in a wrong answer. Unit tests cover it with a fake model.
+- The benchmark does not show the retry path working. The latest run needed no retry (`retried_ok=0/0`). Unit tests cover it with a fake model.
 - The Postgres source is tested without a live server and has not been run against a real database.
 - The first query after a cold model load can hit `OLLAMA_TIMEOUT_S` on a small GPU.
 - No auth: the API and UI listen on loopback only.

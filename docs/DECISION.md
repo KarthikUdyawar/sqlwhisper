@@ -329,6 +329,13 @@ Status values: **Accepted** · **Superseded by D-xx** · **Proposed**
 **Why:** One pinned formatter keeps Markdown diffs to real changes, whatever the editor does.
 **Cost:** `make check` and CI need Node, and the first run downloads the package. It is the only non-Python tool in the repo and extends D-02 (uv only) for Markdown. CI gets a `setup-node` step in X2-3.
 
+## D-44 — Retry metric is reported per run and proven by tests
+
+**Date:** 2026-12-06 · **Status:** Accepted
+**Decision:** The benchmark `RESULT` line carries `retried_ok=n/m`: questions answered after a retry, and how many of those were correct. The PRD metric "hallucinated column fixed in ≤2 retries on the benchmark" is reworded: a query the validator or database rejects is corrected within `MAX_RETRIES`, shown by `test_pipeline.py`, and the benchmark reports the live numbers.
+**Why:** `make bench MODEL=qwen2.5:3b` (20 questions, temperature 0) gave 16/20 first attempt and `retried_ok=0/0`. The four misses (Q04, Q09, Q10, Q20) were valid SQL with wrong values, and the pipeline retries only validator and database errors (D-25). Forcing a bad column into the benchmark would test the prompt, not the pipeline.
+**Cost:** The retry path is still not shown against a real model. Wrong-value answers are never retried; that is accuracy work (X3). Extends D-39, which already named the gap.
+
 ## Template
 
 ```md
