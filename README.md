@@ -23,6 +23,8 @@ Open <http://localhost:8501>, upload a CSV (try `tests/fixtures/bench.csv`) and 
 
 ## Develop
 
+`make check` needs Node: the Markdown format check runs Prettier through `npx`, pinned in the Makefile ([D-43](docs/DECISION.md)).
+
 ```bash
 uv sync
 cp .env.example .env

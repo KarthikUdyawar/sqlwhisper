@@ -21,7 +21,7 @@ Tests first
 
 Implement
 
-- [ ] `.prettierrc.json` matching the repo style, `.prettierignore`
+- [ ] `.prettierignore` only: no config file, the Prettier defaults already match the repo style
 - [ ] Makefile: `md` (check) and `md-fix` (write); `check` runs `md`
 - [ ] One formatting pass over `*.md`, committed apart from the tooling
 - [ ] `make tree` to refresh STRUCTURE.md; README says Node is needed for `make check`
