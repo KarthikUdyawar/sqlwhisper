@@ -668,7 +668,7 @@ Each fact lives in exactly one document. Others link to it, never copy it. `docs
 6. Before each PR: review the diff against ARCHITECTURE.md (sections 2, 6, 7) and section 18.
 7. Sprint end: tick TODO, check the PRD success metrics, write a handoff note.
 
-`master` is never committed to directly (the free GitHub plan cannot enforce this). There are no git hooks yet; `make check` is the gate.
+`master` is never committed to directly (the free GitHub plan cannot enforce this). Git hooks (`make hooks-install`, [D-45](docs/DECISION.md)) block commits to `master` and run the checks locally; `make check` is still the gate before each commit.
 
 ### Skills
 
