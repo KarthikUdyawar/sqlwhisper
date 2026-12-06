@@ -1,13 +1,21 @@
 .RECIPEPREFIX := >
-.PHONY: check lint type test tags smoke bench api ui tree
+.PHONY: check lint type md md-fix test tags smoke bench api ui tree
 
-check: lint type test
+PRETTIER := npx --yes prettier@3.10.1
+
+check: lint type md test
 
 lint:
 > uv run ruff check . && uv run ruff format --check .
 
 type:
 > uv run mypy src tests
+
+md:
+> $(PRETTIER) --check "**/*.md"
+
+md-fix:
+> $(PRETTIER) --write "**/*.md"
 
 test:
 > uv run pytest -m "not ollama"

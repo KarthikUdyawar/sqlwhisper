@@ -23,10 +23,12 @@ Open <http://localhost:8501>, upload a CSV (try `tests/fixtures/bench.csv`) and 
 
 ## Develop
 
+`make check` needs Node: the Markdown format check runs Prettier through `npx`, pinned in the Makefile ([D-43](docs/DECISION.md)).
+
 ```bash
 uv sync
 cp .env.example .env
-make check      # ruff, mypy --strict, pytest
+make check      # ruff, mypy --strict, Prettier (Markdown), pytest
 make tags       # list models on your Ollama
 make smoke      # opt-in: one real question against Ollama
 make bench      # opt-in: 20-question benchmark, MODEL=<name> picks the model
@@ -52,30 +54,30 @@ Any CSV works in place of `data/sales.csv`. Response shape: [`docs/PRD.md`](docs
 
 Environment only, read from `.env` (copy of `.env.example`). Compose overrides `OLLAMA_URL`, `DATA_DIR` and `API_URL` inside the containers.
 
-| Variable           | Default                  | Meaning                             |
-| ------------------ | ------------------------ | ----------------------------------- |
-| `OLLAMA_URL`       | `http://localhost:11434` | Ollama base URL                     |
-| `OLLAMA_MODEL`     | `qwen2.5:3b`             | Model for SQL generation            |
-| `OLLAMA_TIMEOUT_S` | `60`                     | Per-request timeout to Ollama       |
-| `MAX_ROWS`         | `500`                    | Row cap enforced on every query     |
-| `MAX_RETRIES`      | `2`                      | Correction rounds (3 attempts)      |
-| `QUERY_TIMEOUT_S`  | `15`                     | Statement timeout                   |
-| `MAX_UPLOAD_MB`    | `50`                     | CSV size limit                      |
-| `DATA_DIR`         | `./data`                 | Uploads and history                 |
-| `API_URL`          | `http://localhost:8000`  | UI to API                           |
-| `DOCKER_OLLAMA_URL`| `http://ollama:11434`    | Compose only: Ollama from the api container |
+| Variable            | Default                  | Meaning                                     |
+| ------------------- | ------------------------ | ------------------------------------------- |
+| `OLLAMA_URL`        | `http://localhost:11434` | Ollama base URL                             |
+| `OLLAMA_MODEL`      | `qwen2.5:3b`             | Model for SQL generation                    |
+| `OLLAMA_TIMEOUT_S`  | `60`                     | Per-request timeout to Ollama               |
+| `MAX_ROWS`          | `500`                    | Row cap enforced on every query             |
+| `MAX_RETRIES`       | `2`                      | Correction rounds (3 attempts)              |
+| `QUERY_TIMEOUT_S`   | `15`                     | Statement timeout                           |
+| `MAX_UPLOAD_MB`     | `50`                     | CSV size limit                              |
+| `DATA_DIR`          | `./data`                 | Uploads and history                         |
+| `API_URL`           | `http://localhost:8000`  | UI to API                                   |
+| `DOCKER_OLLAMA_URL` | `http://ollama:11434`    | Compose only: Ollama from the api container |
 
 ## Benchmark
 
 `make bench MODEL=<name>` runs 20 questions on a fixed 96-row CSV (`tests/fixtures/`) against a real Ollama and compares result values, not SQL text. First-attempt accuracy, one run, temperature 0, on a 4 GB GPU:
 
-| Model                 | Correct | Median  | Note                              |
-| --------------------- | ------- | ------- | --------------------------------- |
-| `qwen2.5:3b` (default) | 16/20   | 0.4 s   |                                   |
-| `qwen2.5:3b-gpu`      | 16/20   | 0.3 s   | ollama-hub build                  |
-| `qwen2.5:7b-instruct` | 16/20   | 1.8 s   |                                   |
-| `llama3.2:3b`         | 12/20   | 0.5 s   |                                   |
-| `qwen3:4b`            | 11/20   | 27 s    | 6 of 20 hit the 60 s timeout      |
+| Model                  | Correct | Median | Note                         |
+| ---------------------- | ------- | ------ | ---------------------------- |
+| `qwen2.5:3b` (default) | 16/20   | 0.4 s  |                              |
+| `qwen2.5:3b-gpu`       | 16/20   | 0.3 s  | ollama-hub build             |
+| `qwen2.5:7b-instruct`  | 16/20   | 1.8 s  |                              |
+| `llama3.2:3b`          | 12/20   | 0.5 s  |                              |
+| `qwen3:4b`             | 11/20   | 27 s   | 6 of 20 hit the 60 s timeout |
 
 Method and caveats: [D-39](docs/DECISION.md).
 

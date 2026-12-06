@@ -333,6 +333,7 @@ Status values: **Accepted** · **Superseded by D-xx** · **Proposed**
 
 ```md
 ## D-NN — Title
+
 **Date:** YYYY-MM-DD · **Status:** Proposed | Accepted | Superseded by D-NN
 **Decision:** one sentence.
 **Why:** one to three sentences.
