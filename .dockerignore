@@ -5,6 +5,7 @@ data
 docs
 tests
 .vscode
+backup
 __pycache__
 .mypy_cache
 .ruff_cache
