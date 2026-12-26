@@ -90,3 +90,25 @@ def test_gitignore_ignores_env_but_keeps_the_example() -> None:
     lines = _read(".gitignore").splitlines()
     assert ".env" in lines
     assert "!.env.example" in lines
+
+
+def test_dockerfile_installs_from_the_lockfile() -> None:
+    assert "uv sync --locked --no-dev" in _read("Dockerfile")
+
+
+def test_dockerfile_base_image_is_pinned_by_digest() -> None:
+    assert re.search(r"^FROM\s+\S+@sha256:[0-9a-f]{64}\b", _read("Dockerfile"), re.MULTILINE)
+
+
+def test_dockerfile_runs_as_a_non_root_user() -> None:
+    assert re.search(r"^USER\s+(?!root\b)\S+", _read("Dockerfile"), re.MULTILINE)
+
+
+def test_dockerignore_keeps_secrets_and_local_tooling_out_of_the_image() -> None:
+    lines = _read(".dockerignore").splitlines()
+    assert ".env" in lines
+    assert "backup" in lines
+
+
+def test_compose_has_a_healthcheck_on_api_and_ui() -> None:
+    assert _read("docker-compose.yml").count("healthcheck:") == 2

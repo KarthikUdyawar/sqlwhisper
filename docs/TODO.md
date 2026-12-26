@@ -81,16 +81,16 @@ Implement
 
 Tests first
 
-- [ ] Dockerfile has `uv sync --locked --no-dev`
-- [ ] `FROM` pins `@sha256:`
-- [ ] Dockerfile keeps a non-root `USER`; `.dockerignore` lists `.env` and `backup`
-- [ ] Compose has a `healthcheck` on `api` and `ui`
+- [x] Dockerfile has `uv sync --locked --no-dev`
+- [x] `FROM` pins `@sha256:` ([D-46](DECISION.md))
+- [x] Dockerfile keeps a non-root `USER`; `.dockerignore` lists `.env` and `backup`
+- [x] Compose has a `healthcheck` on `api` and `ui`
 
 Implement
 
-- [ ] Read `check_health` first: the probe must pass when the API is up and Ollama is down
-- [ ] Healthchecks use Python, since `slim` has no curl
-- [ ] Manual: `docker compose up -d --build`, both services healthy, UI usable in <60 s
+- [x] Read `check_health` first: the probe must pass when the API is up and Ollama is down
+- [x] Healthchecks use Python, since `slim` has no curl
+- [x] Manual: `docker compose up -d --build`, both services healthy, UI usable in <60 s (UI answered in 2.0 s; API `/health` 200 with Ollama down)
 
 **Done when:** tests green and both containers report healthy.
 

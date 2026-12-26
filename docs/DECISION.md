@@ -53,6 +53,7 @@ Status values: **Accepted** · **Superseded by D-xx** · **Proposed**
 | D-43 | Prettier checks Markdown, run through npx                       | Accepted           |
 | D-44 | Retry metric reported per run, proven by tests                  | Accepted           |
 | D-45 | Pre-commit baseline, pinned by SHA                              | Accepted           |
+| D-46 | Base image pin counts upstream release age                      | Accepted           |
 
 ---
 
@@ -344,6 +345,13 @@ Status values: **Accepted** · **Superseded by D-xx** · **Proposed**
 **Decision:** `.pre-commit-config.yaml` runs file-hygiene hooks (`pre-commit-hooks` v6.0.0), gitleaks v8.30.1, `pyproject-fmt` (long tables, full versions, no generated classifiers), `codespell` (ignores `regio`, a deliberate typo in `tests/test_pipeline.py`), local `ruff`, `mypy` and `uv lock --check` hooks (every `uv run` uses `--locked`), Prettier for Markdown, YAML and JSON, a commit-message format check, and pytest on pre-push. `no-commit-to-branch` blocks `master`. Every `rev` is a 40-hex SHA with a `# frozen:` tag comment. `make hooks-install` installs the three hook types; `make hooks` is `uvx pre-commit@4.7.0 run --all-files`. No new Python dependency. Prettier is pinned twice, in the Makefile (D-43) and in its hook, and a test keeps both equal.
 **Why:** The repo is public and had no secret scan or local guard. Problems should stop at commit, before CI. SHA pins resist a moved tag. All pins are past the 14-day rule (hooks v6.0.0 from 2025-08, gitleaks about 8 months, pre-commit 4.7.0 55 days, pyproject-fmt 2.30.6 from 2026-11-04, codespell 2.4.3 from 2026-07).
 **Cost:** Hooks live in each clone, so they protect only this machine; CI (X2-3) is the shared gate. The gitleaks hook scans staged changes only, so Trivy (X2-3) covers the tree and a one-off Docker run covers history. The first run downloads a Go toolchain (`language: golang`); `gitleaks-docker` is the fallback. `make hooks` fails while on `master`. Prettier also formats YAML and JSON on commit, which `make md` does not check. Pre-push runs pytest only; ruff, mypy and Prettier run at commit. The first run installs Node, Go and Python tool environments and auto-fixes files. `tests/fixtures/` is excluded because CSV whitespace and line endings are test data.
+
+## D-46 — Base image pin: upstream release age counts, not the rebuild date
+
+**Date:** 2026-12-06 · **Status:** Accepted
+**Decision:** The 14-day pin rule applies to the upstream release. The base image is `python:3.12.16-slim-trixie` pinned by digest. Python 3.12.16 is at least 24 days old, but the image was last rebuilt 2026-11-28, 8 days ago.
+**Why:** Official images are rebuilt weekly for OS patches. Counting the rebuild date would hold the image on an older Python patch, or delay OS security fixes by two weeks.
+**Cost:** A fresh rebuild digest has had less public use than a two-week-old one. Dependabot (X2-4) proposes later digests as PRs, which are reviewed before merge.
 
 ## Template
 
